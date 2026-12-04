@@ -4,28 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Lezioni - InfoUma</title>
-    <meta name="color-scheme" content="dark">
+    <title>Lezioni</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta name="color-scheme" content="light dark">
 
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Lezioni">
-    <link rel="apple-touch-icon" href="assets/conference.png">
-    <link rel="icon" type="image/png" href="assets/conference.png">
     <link rel="manifest" href="./lezioni.manifest.json">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Lezioni - InfoUma">
+    <meta property="og:title" content="Lezioni · La Bussola">
     <meta property="og:description"
         content="Cerca una materia o un docente per vedere l'orario settimanale delle lezioni.">
-    <meta property="og:image" content="https://vostro-dominio.com/assets/compass.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
-        rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <meta property="og:image" content="https://pirruccio.dev/bussola/assets/og-image.jpg">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
+    <link rel="preload" href="vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="vendor/remixicon/remixicon.css">
     <link rel="stylesheet" href="style.css?v=20261008-fab">
     <style>
         .course-card {
@@ -153,7 +150,7 @@
         <header class="page-hero">
             <div class="page-heading">
             <picture class="site-logo-container">
-                <img src="assets/conference.webp" alt="Cerca Lezioni Logo" class="site-logo">
+                <img src="assets/conference.webp" alt="" class="site-logo">
             </picture>
             <h1 data-i18n="lezioni_h1">Cerca Lezioni</h1>
             </div>
@@ -164,21 +161,21 @@
         <div class="filter-controls lezioni-filter-controls page-controls">
                 <div class="search-container page-search">
                     <i class="ri-search-line search-icon"></i>
-                    <input type="text" id="search-input" data-i18n="lezioni_placeholder" placeholder="Cerca lezione per nome o professore...">
-                    <i class="ri-close-line search-clear" id="search-clear"></i>
+                    <input type="search" id="search-input" aria-label="Cerca lezioni" enterkeyhint="search" autocomplete="off" data-i18n="lezioni_placeholder" placeholder="Cerca lezione per nome o professore...">
+                    <button type="button" class="search-clear" id="search-clear" aria-label="Cancella ricerca" data-i18n-aria-label="clear_search"><i class="ri-close-line" aria-hidden="true"></i></button>
                     <button id="schedule-toggle" class="filters-toggle" type="button" aria-expanded="false" aria-controls="lessons-datetime-panel" data-i18n-aria-label="lezioni_datetime_toggle">
                         <i class="ri-time-line" aria-hidden="true"></i>
                     </button>
                 </div>
                 <div id="lessons-datetime-panel" class="datetime-controls lessons-datetime-controls" aria-label="Filtri data e ora" hidden>
-                    <div class="input-group" onclick="try{document.getElementById('date-input').showPicker()}catch(e){}" style="cursor:pointer;">
+                    <label class="input-group" onclick="try{document.getElementById('date-input').showPicker()}catch(e){}" style="cursor:pointer;">
                         <i class="ri-calendar-event-line input-icon" aria-hidden="true"></i>
                         <input type="date" id="date-input" aria-label="Data lezioni">
-                    </div>
-                    <div class="input-group" onclick="try{document.getElementById('time-input').showPicker()}catch(e){}" style="cursor:pointer;">
+                    </label>
+                    <label class="input-group" onclick="try{document.getElementById('time-input').showPicker()}catch(e){}" style="cursor:pointer;">
                         <i class="ri-time-line input-icon" aria-hidden="true"></i>
                         <input type="time" id="time-input" aria-label="Ora lezioni">
-                    </div>
+                    </label>
                 </div>
                 <div class="datetime-shortcuts">
                     <button id="tomorrow-btn-lez" class="tomorrow-btn" onclick="toggleTomorrowLezioni()">
@@ -223,7 +220,7 @@
                 <a href="https://pirruccio.dev/privacy" data-i18n="privacy_policy">Privacy policy</a>
                 <a href="https://pirruccio.dev/bussola/termini" data-i18n="terms_of_use">Termini di utilizzo</a>
             </nav>
-            <p class="disclaimer">by <strong>Paolo Pirruccio</strong>.</p>
+            <p class="disclaimer">by <a class="footer-author" href="/" title="Vai al portfolio di Paolo Pirruccio">Paolo Pirruccio<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>
         </footer>
 
     </div>
@@ -234,9 +231,7 @@
         const DATA_URL = "https://raw.githubusercontent.com/plumkewe/dove-unipi/main/data/unified.json";
 
         const POLES = {
-            fibonacci: { name: "Polo Fibonacci", id: "63223a029f080a0aab032afc" },
-            guidotti: { name: "Polo Guidotti", id: "63223a309f080a0aab032b0a" }
-
+            fibonacci: { name: "Polo Fibonacci", id: "63223a029f080a0aab032afc" }
         };
 
         let weeklyEvents = [];
@@ -453,6 +448,7 @@
                     dataFine: range.end
                 };
 
+                let hasError = false;
                 const requests = Object.entries(POLES).map(async ([key, val]) => {
                     const controller = new AbortController();
                     const timeoutId = setTimeout(() => controller.abort(), 20000);
@@ -473,9 +469,11 @@
                                 poloKey: key
                             }));
                         } else {
+                            hasError = true;
                             console.warn(`Polo ${key}: HTTP ${res.status}`);
                         }
                     } catch (e) {
+                        hasError = true;
                         clearTimeout(timeoutId);
                         if (e.name === 'AbortError') {
                             console.warn(`Timeout fetch polo ${key}`);
@@ -491,6 +489,8 @@
                 weeklyEvents = results.flat().filter(e => {
                     return e.evento?.dettagliDidattici?.[0]?.nome || e.evento?.tipoAttivita?.descrizione;
                 });
+                // Se il calendario non risponde, mostra l'errore invece di "nessuna lezione".
+                dataError = hasError && weeklyEvents.length === 0;
 
                 dataLoaded = true;
                 clearTimeout(delayTimer);
@@ -792,6 +792,8 @@
             <i class="ri-arrow-up-line"></i>
         </button>
     </div>
+    <!-- Cloudflare Web Analytics (senza cookie): solo sul sito pubblicato, non in locale. -->
+    <script>if (/(^|\.)pirruccio\.dev$/.test(location.hostname)) { var cf = document.createElement('script'); cf.defer = true; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js'; cf.setAttribute('data-cf-beacon', '{"token":"2ab35730e3314c2687c22fb5f629a86a"}'); document.body.appendChild(cf); }</script>
 </body>
 
 </html>

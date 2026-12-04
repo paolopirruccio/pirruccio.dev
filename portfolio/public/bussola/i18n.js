@@ -32,6 +32,7 @@
             aule_h1:                  'Aule Libere',
             aule_desc:                'Trova aule libere al Polo Fibonacci.',
             aule_placeholder:         'Cerca aule',
+            clear_search:             'Cancella ricerca',
             aule_filters_label:       'Mostra o nascondi i filtri',
             aule_datetime_toggle:     'Mostra o nascondi i filtri data e ora',
             aule_favorites_toggle:    'Mostra solo le aule preferite',
@@ -43,7 +44,7 @@
             aule_tomorrow:            'Domani',
             aule_now_btn:             'Libere adesso',
             aule_today_btn:           'Oggi',
-            aule_auto_next_day:       'Ricerca spostata al prossimo giorno di apertura',
+            aule_auto_next_day:       'Polo chiuso · aule di',
             aule_auto_opening_time:   'Orario aggiornato all’apertura.',
             aule_free_label:          'Aule libere:',
             aule_sync:                'Sinc. Cineca UP',
@@ -137,6 +138,16 @@
             nav_orientati:            'Orientati',
             nav_faq:                  'FAQ',
             nav_help:                 'Aiuto',
+            nav_settings:             'Impostazioni',
+            close:                    'Chiudi',
+            settings_theme:           'Tema',
+            settings_language:        'Lingua',
+            settings_reading:         'Lettura e preferenze',
+            settings_font:            'Carattere',
+            theme_auto:               'Automatico',
+            theme_dark:               'Scuro',
+            theme_light:              'Chiaro',
+            nav_sections:             'Sezioni',
             /* ── Link ── */
             links_h1:                 'Servizi',
             links_desc:               'Servizi online per Informatica Umanistica.',
@@ -190,6 +201,7 @@
             aule_h1:                  'Free Rooms',
             aule_desc:                'Find free rooms at Polo Fibonacci.',
             aule_placeholder:         'Search rooms',
+            clear_search:             'Clear search',
             aule_filters_label:       'Show or hide filters',
             aule_datetime_toggle:    'Show or hide date and time filters',
             aule_favorites_toggle:   'Show favourite rooms only',
@@ -201,7 +213,7 @@
             aule_tomorrow:            'Tomorrow',
             aule_now_btn:             'Free now',
             aule_today_btn:           'Today',
-            aule_auto_next_day:       'Search moved to the next open day',
+            aule_auto_next_day:       'Closed · rooms for',
             aule_auto_opening_time:   'Time moved to opening.',
             aule_free_label:          'Free rooms:',
             aule_sync:                'Sync. Cineca UP',
@@ -295,6 +307,16 @@
             nav_orientati:            'Navigate',
             nav_faq:                  'FAQ',
             nav_help:                 'Help',
+            nav_settings:             'Settings',
+            close:                    'Close',
+            settings_theme:           'Theme',
+            settings_language:        'Language',
+            settings_reading:         'Reading and preferences',
+            settings_font:            'Typeface',
+            theme_auto:               'Automatic',
+            theme_dark:               'Dark',
+            theme_light:              'Light',
+            nav_sections:             'Sections',
             /* ── Link ── */
             links_h1:                 'Services',
             links_desc:               'Online services for Humanities Computing students.',
@@ -347,6 +369,7 @@
             if (val === undefined || typeof val !== 'string') return;
             if (el.tagName === 'INPUT') {
                 el.placeholder = val;
+                el.setAttribute('aria-label', val.replace(/\.{3}$|…$/, ''));
             } else {
                 el.textContent = val;
             }

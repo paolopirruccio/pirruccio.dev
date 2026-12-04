@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import dynamic from "next/dynamic";
+import { BookOpen, BookOpenText, ChevronLeft, ChevronRight, FileDown, Lightbulb, Mail, Search, UserPlus } from "kubai-icons-react/line";
 import { SquircleBox, SquircleButton, SquircleLink } from "@/components/squircle/SquircleControl";
-import { StudioWipDialog } from "@/components/StudioWipDialog";
 
 type Lang = "it" | "en";
 
@@ -11,7 +11,6 @@ const RemainingPortfolio = dynamic(() => import("@/components/portfolio/Remainin
 
 export function PortfolioApp() {
   const [lang, setLang] = useState<Lang>("it");
-  const [studioWipOpen, setStudioWipOpen] = useState(false);
 
   useEffect(() => {
     const savedLang = localStorage.getItem("preferredLanguage") as Lang | null;
@@ -43,17 +42,21 @@ export function PortfolioApp() {
         <SquircleButton className="shell-language personal-glass-content" onClick={toggleLanguage}>{lang === "it" ? "EN" : "IT"}</SquircleButton>
       </span>
       <span className="personal-mail-wrap">
-        <SquircleLink className="shell-language shell-mail personal-glass-content" href="mailto:pirruccio.01@gmail.com" aria-label={lang === "it" ? "Scrivimi via email" : "Email me"}><i className="fa-solid fa-envelope"/></SquircleLink>
+        <SquircleLink className="shell-language shell-mail personal-glass-content" href="mailto:pirruccio.01@gmail.com" data-kubai-trigger aria-label={lang === "it" ? "Scrivimi via email" : "Email me"}><Mail size={20} strokeWidth={1.75} trigger="parent" /></SquircleLink>
       </span>
     </nav>
 
     <div className="view-stage">
       <PersonalHero lang={lang} />
       <PersonalContacts lang={lang} />
-      <RemainingPortfolio lang={lang} onOpenStudio={() => setStudioWipOpen(true)} />
+      <RemainingPortfolio lang={lang} />
     </div>
-    <StudioWipDialog open={studioWipOpen} onClose={() => setStudioWipOpen(false)} lang={lang}/>
   </main>;
+}
+
+/** Verbo della presentazione con icona inline che si anima al passaggio del mouse. */
+function IntroVerb({ icon: Icon, children }: { icon: typeof Search; children: React.ReactNode }) {
+  return <span className="intro-verb" data-kubai-trigger><Icon size={17} strokeWidth={1.75} trigger="parent" />{children}</span>;
 }
 
 function PersonalHero({ lang }: { lang: Lang }) {
@@ -62,11 +65,12 @@ function PersonalHero({ lang }: { lang: Lang }) {
   return <div className="personal-hero-shell">
     <header className="personal-hero" ref={hero}>
       <h1>
-        <HeroLine>Paolo Pirruccio</HeroLine>
-        <HeroLine className="indent muted">UX/UI Designer.</HeroLine>
-        <HeroLine>{lang === "it" ? "Digital Creative." : "Digital Creative."}</HeroLine>
-        <HeroLine className="indent-2 muted">Web Designer &amp; Developer.</HeroLine>
+        <HeroLine className="name">Paolo Pirruccio</HeroLine>
+        <HeroLine className="indent muted">UX Designer.</HeroLine>
       </h1>
+      <p className="personal-intro">{lang === "it"
+        ? <>Studio come le persone <IntroVerb icon={BookOpen}>leggono</IntroVerb>, <IntroVerb icon={Search}>cercano</IntroVerb> e <IntroVerb icon={Lightbulb}>capiscono</IntroVerb> le informazioni, e progetto interfacce a partire da lì. Magistrale in Informatica Umanistica all’Università di Pisa.</>
+        : <>I study how people <IntroVerb icon={BookOpen}>read</IntroVerb>, <IntroVerb icon={Search}>search</IntroVerb> and <IntroVerb icon={Lightbulb}>make sense</IntroVerb> of information, and design interfaces from there. Master’s student in Digital Humanities at the University of Pisa.</>}</p>
     </header>
   </div>;
 }
@@ -149,11 +153,10 @@ function useHeroMagnetism(ref: RefObject<HTMLElement | null>) {
 }
 
 const contactItems = [
-  { id: "email", label: { it: "Contatto", en: "Contact" }, title: { it: "Scrivimi", en: "Email Me" }, href: "mailto:pirruccio.01@gmail.com", icon: "fa-solid fa-envelope" },
-  { id: "services", label: { it: "Servizi", en: "Services" }, title: { it: "Servizi", en: "Services" }, href: "/#servizi", icon: "fa-solid fa-pen-ruler" },
-  { id: "instagram", label: { it: "Social", en: "Social" }, title: { it: "Instagram", en: "Instagram" }, href: "https://www.instagram.com/pirruccio_paolo/", icon: "fa-brands fa-instagram" },
-  { id: "telegram", label: { it: "Messaggio", en: "Message" }, title: { it: "Telegram", en: "Telegram" }, href: "https://t.me/sunriseshy", icon: "fa-brands fa-telegram" },
-  { id: "linkedin", label: { it: "Connettiti", en: "Connect" }, title: { it: "LinkedIn", en: "LinkedIn" }, href: "https://www.linkedin.com/in/paolopirruccio/", icon: "fa-brands fa-linkedin" },
+  { id: "email", title: { it: "Scrivimi", en: "Email Me" }, href: "mailto:pirruccio.01@gmail.com", icon: Mail },
+  { id: "cv", title: { it: "Scarica il CV", en: "Download CV" }, href: "/assets/cv-paolo-pirruccio.pdf", icon: FileDown },
+  { id: "linkedin", title: { it: "LinkedIn", en: "LinkedIn" }, href: "https://www.linkedin.com/in/paolopirruccio/", icon: UserPlus },
+  { id: "gallery", title: { it: "Casi studio", en: "Case studies" }, href: "/gallery", icon: BookOpenText },
 ] as const;
 
 function PersonalContacts({ lang }: { lang: Lang }) {
@@ -170,17 +173,17 @@ function PersonalContacts({ lang }: { lang: Lang }) {
   const scroll = (direction: number) => deck.current?.scrollBy({ left: direction * 324, behavior: "smooth" });
   return <section className="personal-contacts">
     <div className="contact-slider">
-      <SquircleButton className={`contact-arrow prev ${canBack ? "" : "hidden"}`} onClick={() => scroll(-1)} aria-label={lang==="it"?"Contatti precedenti":"Previous contacts"}><i className="fa-solid fa-chevron-left" aria-hidden="true" /></SquircleButton>
+      <SquircleButton className={`contact-arrow prev ${canBack ? "" : "hidden"}`} onClick={() => scroll(-1)} aria-label={lang==="it"?"Contatti precedenti":"Previous contacts"}><i aria-hidden="true"><ChevronLeft size={20} strokeWidth={1.75} /></i></SquircleButton>
       <div className="contact-deck" ref={deck} onScroll={update}>
-        {contactItems.map(item => {const external=item.href.startsWith("https://");return <a className={`contact-card ${item.id}`} href={item.href} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined} onClick={item.id==="services"?event=>{event.preventDefault();window.dispatchEvent(new CustomEvent("open-portfolio-services"))}:undefined} key={item.id}>
+        {contactItems.map(item => {const external=item.href.startsWith("https://");return <a className={`contact-card ${item.id}`} data-kubai-trigger href={item.href} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined} key={item.id}>
           <SquircleBox className="contact-card-inner">
-            <div className="contact-card-header"><span>{item.label[lang]}</span><i className={item.icon} /></div>
+            <div className="contact-card-header"><item.icon size={24} strokeWidth={1.75} trigger="parent" /></div>
             <h2>{item.title[lang]}</h2>
             <span className="contact-visual" />
           </SquircleBox>
         </a>})}
       </div>
-      <SquircleButton className={`contact-arrow next ${canForward ? "" : "hidden"}`} onClick={() => scroll(1)} aria-label={lang==="it"?"Contatti successivi":"Next contacts"}><i className="fa-solid fa-chevron-right" aria-hidden="true" /></SquircleButton>
+      <SquircleButton className={`contact-arrow next ${canForward ? "" : "hidden"}`} onClick={() => scroll(1)} aria-label={lang==="it"?"Contatti successivi":"Next contacts"}><i aria-hidden="true"><ChevronRight size={20} strokeWidth={1.75} /></i></SquircleButton>
     </div>
   </section>;
 }

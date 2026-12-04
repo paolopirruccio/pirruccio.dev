@@ -53,7 +53,7 @@ export const caseStudies:CaseStudy[]=[
       "muted": "#c9c9c9",
       "accent": "#ffa404",
       "accentInk": "#ffffff",
-      "fontDisplay": "\"Instrument Serif\", Georgia, serif",
+      "fontDisplay": "var(--font-display)",
       "fontBody": "Inter, Arial, sans-serif"
     },
     "challenge": {
@@ -193,7 +193,7 @@ export const caseStudies:CaseStudy[]=[
       "muted": "#62586e",
       "accent": "#725AC1",
       "accentInk": "#17121f",
-      "fontDisplay": "\"Instrument Serif\", Georgia, serif",
+      "fontDisplay": "var(--font-display)",
       "fontBody": "Inter, Arial, sans-serif"
     },
     "challenge": {
@@ -327,7 +327,7 @@ export const caseStudies:CaseStudy[]=[
       "muted": "#bcbcbc",
       "accent": "#bc6f03",
       "accentInk": "#ffffff",
-      "fontDisplay": "\"Instrument Serif\", Georgia, serif",
+      "fontDisplay": "var(--font-display)",
       "fontBody": "Inter, Arial, sans-serif"
     },
     "challenge": {
@@ -460,7 +460,7 @@ export const caseStudies:CaseStudy[]=[
       "muted": "#c0b9ad",
       "accent": "#d7b46a",
       "accentInk": "#f5efe5",
-      "fontDisplay": "\"Instrument Serif\", Georgia, serif",
+      "fontDisplay": "var(--font-display)",
       "fontBody": "Inter, Arial, sans-serif"
     },
     "challenge": {
@@ -604,7 +604,7 @@ export const caseStudies:CaseStudy[]=[
       "muted": "#8A8A9B",
       "accent": "#D4D4D8",
       "accentInk": "#F0F0F2",
-      "fontDisplay": "\"Instrument Serif\", Georgia, serif",
+      "fontDisplay": "var(--font-display)",
       "fontBody": "Inter, Arial, sans-serif"
     },
     "challenge": {
@@ -724,7 +724,7 @@ export const caseStudies:CaseStudy[]=[
       "muted": "#c2b7ca",
       "accent": "#ffd166",
       "accentInk": "#f5e9d0",
-      "fontDisplay": "\"Instrument Serif\", Georgia, serif",
+      "fontDisplay": "var(--font-display)",
       "fontBody": "Inter, Arial, sans-serif"
     },
     "challenge": {
@@ -838,7 +838,7 @@ export const caseStudies:CaseStudy[]=[
       "muted": "#606060",
       "accent": "#6a0dad",
       "accentInk": "#ffffff",
-      "fontDisplay": "\"Instrument Serif\", Georgia, serif",
+      "fontDisplay": "var(--font-display)",
       "fontBody": "Inter, Arial, sans-serif"
     },
     "challenge": {
@@ -982,7 +982,7 @@ export const caseStudies:CaseStudy[]=[
       "muted": "#5D4037",
       "accent": "#3E2723",
       "accentInk": "#ffffff",
-      "fontDisplay": "\"Instrument Serif\", Georgia, serif",
+      "fontDisplay": "var(--font-display)",
       "fontBody": "Inter, Arial, sans-serif"
     },
     "challenge": {

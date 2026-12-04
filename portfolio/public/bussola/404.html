@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Bussola</title>
-    <link rel="icon" type="image/png" href="assets/compass-192.png">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
-        rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    <meta name="color-scheme" content="light dark">
+    <title>Pagina non trovata</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="preload" href="vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="vendor/remixicon/remixicon.css">
     <link rel="stylesheet" href="style.css">
     <style>
         body {
@@ -70,7 +71,7 @@
 
 <body>
     <div class="container fade-in" style="display: flex; flex-direction: column; align-items: center;">
-        <i class="ri-compass-discovery-line error-icon"></i>
+        <i class="ri-compass-3-line error-icon"></i>
         <h1>404</h1>
         <p>Direzione persa. Questa pagina non esiste.</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
@@ -83,7 +84,13 @@
                 Consulta le FAQ
             </a>
         </div>
+        <nav class="footer-legal-links" aria-label="Informazioni legali" style="margin-top: 2.5rem;">
+            <a href="https://pirruccio.dev/privacy">Privacy policy</a>
+            <a href="termini.html">Termini di utilizzo</a>
+        </nav>
     </div>
+    <!-- Cloudflare Web Analytics (senza cookie): solo sul sito pubblicato, non in locale. -->
+    <script>if (/(^|\.)pirruccio\.dev$/.test(location.hostname)) { var cf = document.createElement('script'); cf.defer = true; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js'; cf.setAttribute('data-cf-beacon', '{"token":"2ab35730e3314c2687c22fb5f629a86a"}'); document.body.appendChild(cf); }</script>
 </body>
 
 </html>

@@ -4,6 +4,7 @@ import {useEffect,useState} from "react";
 import {PortfolioFooter,ProjectCard} from "@/components/portfolio/RemainingPortfolio";
 import {SquircleButton,SquircleLink} from "@/components/squircle/SquircleControl";
 import {portfolioProjects} from "@/data/projects";
+import {ArrowLeft} from "kubai-icons-react/line";
 
 type Lang="it"|"en";
 
@@ -18,7 +19,7 @@ export function ProjectsGallery(){
       <SquircleButton className="shell-language" onClick={toggle}>{lang==="it"?"EN":"IT"}</SquircleButton>
     </nav>
     <div className="view-stage"><div className="react-portfolio gallery-portfolio">
-      <SquircleLink className="gallery-back" href="/"><i className="fa-solid fa-arrow-left" aria-hidden="true"/>{lang==="it"?"Torna al portfolio":"Back to Me"}</SquircleLink>
+      <SquircleLink className="gallery-back" href="/" data-kubai-trigger><ArrowLeft size={18} strokeWidth={2} trigger="parent"/>{lang==="it"?"Torna al portfolio":"Back to Me"}</SquircleLink>
       <section className="react-section gallery-heading"><h1>{lang==="it"?"Tutti i progetti":"All projects"}</h1><p>{lang==="it"?<>Una raccolta di esperimenti, prodotti digitali e lavori accademici tutti <strong>corredati da case study</strong>.</>:"A collection of experiments, digital products and academic work, each accompanied by a case study."}</p></section>
       <section className="gallery-project-grid" aria-label={lang==="it"?"Tutti i progetti":"All projects"}>{portfolioProjects.map(project=><ProjectCard key={project.title} project={project} lang={lang}/>)}</section>
       <PortfolioFooter lang={lang} showStickers={false}/>

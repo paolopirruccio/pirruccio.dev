@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="color-scheme" content="dark">
-    <title>Orientati - La Bussola</title>
-    <link rel="icon" type="image/png" href="assets/map.png">
-    <link rel="apple-touch-icon" href="assets/map.png">
+    <meta name="color-scheme" content="light dark">
+    <title>Orientati</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Orientati · La Bussola">
+    <meta property="og:description" content="Esplora edifici, aule e servizi del polo Fibonacci.">
+    <meta property="og:image" content="https://pirruccio.dev/bussola/assets/og-image.jpg">
+    <link rel="preload" href="vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="vendor/remixicon/remixicon.css">
     <link rel="stylesheet" href="style.css?v=20261008-fab">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
 </head>
@@ -60,9 +63,11 @@
                 <a href="https://pirruccio.dev/bussola/termini" data-i18n="terms_of_use">Termini di utilizzo</a>
             </nav>
             <p class="disclaimer">Dati e destinazioni forniti da DOVE?UNIPI. <a href="https://github.com/plumkewe/dove-unipi" class="footer-link">Progetto open source</a></p>
-            <p class="disclaimer">by <strong>Paolo Pirruccio</strong>.</p>
+            <p class="disclaimer">by <a class="footer-author" href="/" title="Vai al portfolio di Paolo Pirruccio">Paolo Pirruccio<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>
         </footer>
     </div>
     <script src="orientati.js"></script>
+    <!-- Cloudflare Web Analytics (senza cookie): solo sul sito pubblicato, non in locale. -->
+    <script>if (/(^|\.)pirruccio\.dev$/.test(location.hostname)) { var cf = document.createElement('script'); cf.defer = true; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js'; cf.setAttribute('data-cf-beacon', '{"token":"2ab35730e3314c2687c22fb5f629a86a"}'); document.body.appendChild(cf); }</script>
 </body>
 </html>

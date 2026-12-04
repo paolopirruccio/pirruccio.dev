@@ -1,10 +1,12 @@
+import {ExternalLink} from "kubai-icons-react/line";
+
 export function SarcophagusModelStudy({lang="it"}:{lang?:"it"|"en"}){
   const t=(it:string,en:string)=>lang==="en"?en:it;
   return <section className="case-section case-model-analysis" id="il-modello" aria-labelledby="model-study-title">
     <header><span>{t("Il reperto","The artifact")}</span><h2 id="model-study-title">{t("Leggere il modello","Reading the model")}</h2><p>{t("Prima del racconto e dei comandi, c’è l’oggetto. Questa vista del modello originale permette di soffermarsi sulla struttura del sarcofago e sul ritmo del suo rilievo.","Before the story and the controls comes the object. This view of the original model lets visitors pause over the sarcophagus structure and the rhythm of its relief.")}</p></header>
     <figure className="case-model-figure">
       <iframe src="/3D/model-study.html" title={t("Modello originale del Sarcofago Tebanianus, inquadratura fissa","Original Tebanianus Sarcophagus model, fixed view")} loading="lazy" tabIndex={-1}/>
-      <figcaption><span>{t("Modello fotogrammetrico preparato in MeshLab e Blender, caricato in formato Nexus e presentato qui con una vista fissa.","Photogrammetric model prepared in MeshLab and Blender, loaded in Nexus format and shown here in a fixed view.")}</span><a href="/3D/index.html#esplora">{t("Esplora il modello nel sito","Explore the model on the website")} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"/></a></figcaption>
+      <figcaption><span>{t("Modello fotogrammetrico preparato in MeshLab e Blender, caricato in formato Nexus e presentato qui con una vista fissa.","Photogrammetric model prepared in MeshLab and Blender, loaded in Nexus format and shown here in a fixed view.")}</span><a href="/3D/index.html#esplora" data-kubai-trigger>{t("Esplora il modello nel sito","Explore the model on the website")} <ExternalLink size={16} strokeWidth={2} trigger="parent"/></a></figcaption>
     </figure>
     <div className="case-model-notes">
       <article><span>{t("01 / struttura","01 / Structure")}</span><h3>{t("Una cornice per il rilievo.","A frame for the relief.")}</h3><p>{t("Il bordo superiore modanato e la base delimitano il campo figurato. Le linee orizzontali tengono insieme la composizione, mentre le figure e i festoni sporgono dalla superficie e ne interrompono la regolarità.","The moulded upper edge and the base define the figurative field. Horizontal lines hold the composition together, while figures and garlands project from the surface and interrupt its regularity.")}</p></article>

@@ -1,4 +1,5 @@
 import {SquircleLink} from "@/components/squircle/SquircleControl";
+import { ArrowLeft } from "kubai-icons-react/line";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -9,9 +10,9 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="privacy-page">
-      <SquircleLink className="gallery-back privacy-gallery-back" href="/"><i className="fa-solid fa-arrow-left" aria-hidden="true"/>Torna al portfolio</SquircleLink>
+      <SquircleLink className="gallery-back privacy-gallery-back" href="/"><ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true"/>Torna al portfolio</SquircleLink>
       <header>
-        <p>Ultimo aggiornamento: 8 settembre 2026</p>
+        <p>Ultimo aggiornamento: 4 dicembre 2026</p>
         <h1>Privacy policy</h1>
         <p>Questa informativa riguarda il portfolio pirruccio.dev e il progetto La Bussola di InfoUma ospitato sullo stesso dominio.</p>
       </header>
@@ -27,11 +28,12 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Preferenze salvate sul dispositivo</h2>
-        <p>La Bussola usa la memoria locale del browser per ricordare esclusivamente preferenze funzionali, tra cui lingua, tema, schema colore, aule preferite e chiusura dell’avviso di installazione. Queste informazioni rimangono sul dispositivo e possono essere eliminate cancellando i dati del sito dalle impostazioni del browser.</p>
+        <p>La Bussola usa la memoria locale del browser per ricordare esclusivamente preferenze funzionali: lingua, tema, carattere, apertura dei link in una nuova scheda, visibilità dei filtri, aule preferite e chiusura dell’avviso di installazione. Queste informazioni rimangono sul dispositivo e possono essere eliminate cancellando i dati del sito dalle impostazioni del browser.</p>
       </section>
       <section>
         <h2>Email, servizi e collegamenti esterni</h2>
-        <p>I pulsanti email aprono il programma di posta dell’utente: il sito non riceve né archivia il contenuto finché non viene inviata volontariamente un’email. La Bussola consulta inoltre servizi pubblici dell’Università di Pisa per mostrare informazioni su lezioni, aule e persone; durante tali richieste i relativi gestori possono ricevere i normali dati tecnici di connessione secondo le proprie informative.</p>
+        <p>I pulsanti email aprono il programma di posta dell’utente: il sito non riceve né archivia il contenuto finché non viene inviata volontariamente un’email. La Bussola consulta inoltre servizi pubblici dell’Università di Pisa (calendario delle lezioni gestito da Cineca) e i dati open source del progetto DOVE?UNIPI ospitati su GitHub, per mostrare informazioni su lezioni, aule e persone; durante tali richieste i relativi gestori possono ricevere i normali dati tecnici di connessione, come l’indirizzo IP, secondo le proprie informative.</p>
+        <p>I caratteri predefiniti e le icone sono ospitati direttamente su questo sito. Se nelle impostazioni della Bussola scegli un carattere diverso da quelli predefiniti, questo viene scaricato da Google Fonts o da jsDelivr, che ricevono i normali dati tecnici di connessione. La pagina FAQ mostra le immagini dei rappresentanti tramite il servizio ui-avatars.com.</p>
         <p>Il sito contiene collegamenti verso servizi esterni. Aprendoli si applicano le informative privacy dei rispettivi gestori.</p>
       </section>
       <section>

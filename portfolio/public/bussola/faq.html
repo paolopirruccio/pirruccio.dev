@@ -7,31 +7,26 @@
     <meta name="theme-color" content="#030305">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Faq">
-    <title>Faq - InfoUma</title>
-    <meta name="color-scheme" content="dark">
-    <link rel="apple-touch-icon" href="assets/book.png" />
-    <link rel="icon" type="image/png" href="assets/book.png" />
+    <meta name="apple-mobile-web-app-title" content="FAQ">
+    <title>FAQ</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta name="color-scheme" content="light dark">
     <link rel="manifest" href="./faq.manifest.json">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://vostro-dominio.com/domande/">
-    <meta property="og:title" content="Faq - InfoUma">
+    <meta property="og:title" content="FAQ · La Bussola">
     <meta property="og:description"
         content="Le risposte alle domande più frequenti su corsi, esami e vita universitaria a Informatica Umanistica.">
-    <meta property="og:image" content="https://vostro-dominio.com/assets/compass.webp">
+    <meta property="og:image" content="https://pirruccio.dev/bussola/assets/og-image.jpg">
     <meta property="twitter:card" content="summary">
-    <meta property="twitter:url" content="https://vostro-dominio.com/domande/">
-    <meta property="twitter:title" content="Faq - InfoUma">
+    <meta property="twitter:title" content="FAQ · La Bussola">
     <meta property="twitter:description"
         content="Le risposte alle domande più frequenti su corsi, esami e vita universitaria a Informatica Umanistica.">
-    <meta property="twitter:image" content="https://vostro-dominio.com/assets/compass.webp">
+    <meta property="twitter:image" content="https://pirruccio.dev/bussola/assets/og-image.jpg">
+    <link rel="preload" href="vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="vendor/remixicon/remixicon.css">
     <link rel="stylesheet" href="style.css?v=20261008-fab">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
-        rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
 </head>
@@ -57,7 +52,7 @@
             <div class="page-heading">
             <picture class="site-logo-container">
                 <source srcset="assets/book.webp" media="(prefers-color-scheme: light)">
-                <img src="assets/book.webp" alt="InfoUma Logo" class="site-logo">
+                <img src="assets/book.webp" alt="" class="site-logo">
             </picture>
             <div class="version-badge alpha">Alpha</div>
             <h1 data-i18n="faq_h1">Domande Frequenti</h1>
@@ -69,8 +64,8 @@
         </header>
         <div class="search-container page-search faq-search">
                 <i class="ri-search-line search-icon"></i>
-                <input type="text" id="search-input" data-i18n="faq_placeholder" placeholder="Cerca domande...">
-                <i class="ri-close-line search-clear" id="search-clear"></i>
+                <input type="search" id="search-input" aria-label="Cerca nelle domande" enterkeyhint="search" autocomplete="off" data-i18n="faq_placeholder" placeholder="Cerca domande...">
+                <button type="button" class="search-clear" id="search-clear" aria-label="Cancella ricerca" data-i18n-aria-label="clear_search"><i class="ri-close-line" aria-hidden="true"></i></button>
         </div>
         <main id="faq-container">
             <div class="faq-category">
@@ -198,13 +193,17 @@
         </main>
     </div>
     <footer>
-        <img src="assets/compass.webp" alt="logo"
+        <img src="assets/compass.webp" alt=""
             style="width: 40px; height: 40px; margin-bottom: 0.5rem; opacity: 0.9;">
         <div
             style="font-family: var(--font-display); font-size: 1.8rem; font-style: italic; margin-bottom: 1rem; color: var(--text-primary);">
             La Bussola di InfoUma</div>
+        <nav class="footer-legal-links" aria-label="Informazioni legali">
+            <a href="https://pirruccio.dev/privacy" data-i18n="privacy_policy">Privacy policy</a>
+            <a href="https://pirruccio.dev/bussola/termini" data-i18n="terms_of_use">Termini di utilizzo</a>
+        </nav>
         <p class="disclaimer">
-            by <strong style="color: var(--text-primary);">Paolo Pirruccio</strong>.<br>
+            by <a class="footer-author" href="/" title="Vai al portfolio di Paolo Pirruccio">Paolo Pirruccio<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a><br>
             <span style="font-size: 0.75rem; opacity: 0.8; display: inline-block; margin-top: 0.3rem;">
                 Le informazioni riportate potrebbero essere inesatte.<br>
                 Non affiliato all'Università di Pisa o a Cineca.
@@ -404,6 +403,8 @@
             <i class="ri-arrow-up-line"></i>
         </button>
     </div>
+    <!-- Cloudflare Web Analytics (senza cookie): solo sul sito pubblicato, non in locale. -->
+    <script>if (/(^|\.)pirruccio\.dev$/.test(location.hostname)) { var cf = document.createElement('script'); cf.defer = true; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js'; cf.setAttribute('data-cf-beacon', '{"token":"2ab35730e3314c2687c22fb5f629a86a"}'); document.body.appendChild(cf); }</script>
 </body>
 
 </html>

@@ -7,31 +7,26 @@
     <meta name="theme-color" content="#030305">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Bussola">
-    <title>Servizi - InfoUma</title>
-    <meta name="color-scheme" content="dark">
-    <link rel="icon" type="image/png" href="assets/links.png" />
-    <link rel="apple-touch-icon" href="assets/links.png" />
+    <meta name="apple-mobile-web-app-title" content="Servizi">
+    <title>Servizi</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta name="color-scheme" content="light dark">
     <link rel="manifest" href="./manifest.json">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://vostro-dominio.com/">
-    <meta property="og:title" content="Servizi - InfoUma">
+    <meta property="og:title" content="Servizi · La Bussola">
     <meta property="og:description"
         content="La bussola per gli studenti di Informatica Umanistica dell'Università di Pisa. Link utili, aule libere, orari e faq in un unico posto.">
-    <meta property="og:image" content="https://vostro-dominio.com/assets/compass.webp">
+    <meta property="og:image" content="https://pirruccio.dev/bussola/assets/og-image.jpg">
     <meta property="twitter:card" content="summary">
-    <meta property="twitter:url" content="https://vostro-dominio.com/">
-    <meta property="twitter:title" content="Servizi - InfoUma">
+    <meta property="twitter:title" content="Servizi · La Bussola">
     <meta property="twitter:description"
         content="La bussola per gli studenti di Informatica Umanistica dell'Università di Pisa. Link utili, aule libere, orari e faq in un unico posto.">
-    <meta property="twitter:image" content="https://vostro-dominio.com/assets/compass.webp">
+    <meta property="twitter:image" content="https://pirruccio.dev/bussola/assets/og-image.jpg">
+    <link rel="preload" href="vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="vendor/remixicon/remixicon.css">
     <link rel="stylesheet" href="style.css?v=20261008-search-rail-flat">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
-        rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
 </head>
@@ -44,7 +39,7 @@
             <div class="page-heading links-title-row">
             <picture class="site-logo-container">
                 <source srcset="assets/links.webp" media="(prefers-color-scheme: light)">
-                <img src="assets/links.webp" alt="InfoUma Logo" class="site-logo">
+                <img src="assets/links.webp" alt="" class="site-logo">
             </picture>
             <h1 id="greeting" data-i18n="links_h1">Servizi</h1>
             </div>
@@ -54,8 +49,8 @@
         </header>
         <div class="search-container page-search links-search page-controls">
                 <i class="ri-search-line search-icon"></i>
-                <input type="text" id="search-input" placeholder="Cerca link..." data-i18n="links_search">
-                <i class="ri-close-line search-clear" id="search-clear"></i>
+                <input type="search" id="search-input" aria-label="Cerca link" enterkeyhint="search" autocomplete="off" placeholder="Cerca link..." data-i18n="links_search">
+                <button type="button" class="search-clear" id="search-clear" aria-label="Cancella ricerca" data-i18n-aria-label="clear_search"><i class="ri-close-line" aria-hidden="true"></i></button>
         </div>
 
         <main id="links-container" class="page-content">
@@ -69,7 +64,7 @@
                 <a href="https://pirruccio.dev/privacy" data-i18n="privacy_policy">Privacy policy</a>
                 <a href="https://pirruccio.dev/bussola/termini" data-i18n="terms_of_use">Termini di utilizzo</a>
             </nav>
-            <p class="disclaimer">by <strong>Paolo Pirruccio</strong>.</p>
+            <p class="disclaimer">by <a class="footer-author" href="/" title="Vai al portfolio di Paolo Pirruccio">Paolo Pirruccio<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>
         </footer>
     </div>
     <script src="script.js?v=20261008-map-categories"></script>
@@ -93,6 +88,8 @@
             <i class="ri-arrow-up-line"></i>
         </button>
     </div>
+    <!-- Cloudflare Web Analytics (senza cookie): solo sul sito pubblicato, non in locale. -->
+    <script>if (/(^|\.)pirruccio\.dev$/.test(location.hostname)) { var cf = document.createElement('script'); cf.defer = true; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js'; cf.setAttribute('data-cf-beacon', '{"token":"2ab35730e3314c2687c22fb5f629a86a"}'); document.body.appendChild(cf); }</script>
 </body>
 
 </html>

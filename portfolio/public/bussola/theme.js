@@ -4,15 +4,12 @@
 (function () {
     const THEMES = ['auto', 'black', 'white'];
     const FONTS = {
-        inter: {
-            url: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'
-        },
+        // Inter e Instrument Serif sono ospitati in locale (vendor/fonts): nessuna richiesta esterna.
+        inter: { url: null },
         bricolage: {
             url: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap'
         },
-        instrument: {
-            url: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap'
-        },
+        instrument: { url: null },
         opendyslexic: {
             url: 'https://cdn.jsdelivr.net/npm/opendyslexic@0.0.3/index.css'
         },
@@ -38,7 +35,7 @@
 
     function loadFont(name) {
         const font = FONTS[name];
-        if (!font || document.querySelector('link[data-bussola-font="' + name + '"]')) return;
+        if (!font || !font.url || document.querySelector('link[data-bussola-font="' + name + '"]')) return;
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = font.url;
@@ -50,6 +47,14 @@
         const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
         const resolvedTheme = theme === 'auto' ? (prefersLight ? 'white' : 'classic') : theme;
         document.documentElement.setAttribute('data-theme', resolvedTheme);
+        // Barre di scorrimento, selettori di data/ora e barra del browser seguono il tema effettivo.
+        const light = resolvedTheme === 'white';
+        document.documentElement.style.colorScheme = light ? 'light' : 'dark';
+        const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) schemeMeta.content = light ? 'light' : 'dark';
+        let themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (!themeMeta) { themeMeta = document.createElement('meta'); themeMeta.name = 'theme-color'; document.head.appendChild(themeMeta); }
+        themeMeta.content = { white: '#ffffff', black: '#000000' }[resolvedTheme] || '#111113';
         document.documentElement.setAttribute('data-theme-choice', theme);
     }
 
@@ -94,49 +99,51 @@
         document.body.appendChild(trigger);
 
         const overlay = document.createElement('div');
-        overlay.className = 'bussola-settings-overlay';
+        overlay.className = 'bs-overlay';
         overlay.id = 'bussolaSettingsOverlay';
-        overlay.setAttribute('onclick', 'if(event.target===this)BussolaSettings.close()');
+        overlay.addEventListener('click', function (event) { if (event.target === overlay) window.BussolaSettings.close(); });
+        const fonts = [
+            ['inter', 'Inter'], ['bricolage', 'Bricolage Grotesque'], ['instrument', 'Instrument Serif'],
+            ['opendyslexic', 'OpenDyslexic'], ['atkinson', 'Atkinson Hyperlegible'], ['dm_sans', 'DM Sans'],
+            ['lora', 'Lora'], ['nunito', 'Nunito'], ['source_sans', 'Source Sans 3'], ['fira_code', 'Fira Code']
+        ];
+        const themes = [['auto', 'theme_auto', 'Automatico'], ['black', 'theme_dark', 'Scuro'], ['white', 'theme_light', 'Chiaro']];
         overlay.innerHTML = [
-            '<section class="bussola-settings-sheet" role="dialog" aria-modal="true" aria-labelledby="bussolaSettingsTitle">',
-            '  <div class="settings-handle"></div>',
-            '  <h2 id="bussolaSettingsTitle" class="settings-section-label">Aspetto</h2>',
-            '  <p class="settings-section-label">Tema</p>',
-            '  <div class="theme-grid" id="bussolaThemeGrid">',
-            '    <button type="button" class="theme-card" data-theme="auto" onclick="BussolaSettings.selectTheme(\'auto\')"><span class="theme-dot dot-auto" aria-hidden="true"></span><span class="theme-name">Automatico</span></button>',
-            '    <button type="button" class="theme-card" data-theme="black" onclick="BussolaSettings.selectTheme(\'black\')"><span class="theme-dot dot-black"></span><span class="theme-name">Black</span></button>',
-            '    <button type="button" class="theme-card" data-theme="white" onclick="BussolaSettings.selectTheme(\'white\')"><span class="theme-dot dot-white"></span><span class="theme-name">White</span></button>',
+            '<section class="bs-sheet" role="dialog" aria-modal="true" aria-labelledby="bussolaSettingsTitle">',
+            '  <div class="bs-handle" aria-hidden="true"></div>',
+            '  <div class="bs-head">',
+            '    <h2 id="bussolaSettingsTitle" data-i18n="nav_settings">Impostazioni</h2>',
+            '    <button type="button" class="bs-close" aria-label="Chiudi" data-i18n-aria-label="close" onclick="BussolaSettings.close()"><i class="ri-close-line" aria-hidden="true"></i></button>',
             '  </div>',
-            '  <label class="settings-section-label" for="bussolaFontSelect">Carattere</label>',
-            '  <div class="settings-font-select-wrap">',
-            '  <select id="bussolaFontSelect" class="settings-font-select">',
-            '    <option value="inter">Inter</option>',
-            '    <option value="bricolage">Bricolage Grotesque</option>',
-            '    <option value="instrument">Instrument Serif</option>',
-            '    <option value="opendyslexic">OpenDyslexic</option>',
-            '    <option value="atkinson">Atkinson Hyperlegible</option>',
-            '    <option value="dm_sans">DM Sans</option>',
-            '    <option value="lora">Lora</option>',
-            '    <option value="nunito">Nunito</option>',
-            '    <option value="source_sans">Source Sans 3</option>',
-            '    <option value="fira_code">Fira Code</option>',
-            '  </select>',
-            '  <i class="ri-arrow-down-s-line" aria-hidden="true"></i>',
+            '  <p class="bs-label" id="bsThemeLabel" data-i18n="settings_theme">Tema</p>',
+            '  <div class="bs-themes" id="bussolaThemeGrid" role="radiogroup" aria-labelledby="bsThemeLabel">',
+            themes.map(function (t) {
+                return '    <button type="button" class="bs-theme" role="radio" data-theme="' + t[0] + '" onclick="BussolaSettings.selectTheme(\'' + t[0] + '\')">' +
+                    '<span class="bs-preview bs-preview-' + t[0] + '" aria-hidden="true"><span></span><span></span></span>' +
+                    '<span class="bs-theme-name" data-i18n="' + t[1] + '">' + t[2] + '</span></button>';
+            }).join(''),
             '  </div>',
-            '  <label class="settings-toggle-row" for="bussolaLinksNewTab">',
-            '    <span data-i18n="links_new_tab">Apri i link in una nuova scheda</span>',
-            '    <input id="bussolaLinksNewTab" type="checkbox" role="switch">',
-            '  </label>',
-            '  <label class="settings-toggle-row" for="bussolaFiltersDefaultVisible">',
-            '    <span data-i18n="filters_default_visible">Mostra i filtri aperti di default</span>',
-            '    <input id="bussolaFiltersDefaultVisible" type="checkbox" role="switch">',
-            '  </label>',
-            '  <div class="settings-language">',
-            '    <p class="settings-section-label">Lingua</p>',
-            '    <div class="lang-toggle">',
-            '      <button class="lang-btn" id="bussolaLangIT" onclick="BussolaSettings.setLang(\'it\')">IT</button>',
-            '      <button class="lang-btn" id="bussolaLangEN" onclick="BussolaSettings.setLang(\'en\')">EN</button>',
-            '    </div>',
+            '  <p class="bs-label" id="bsLangLabel" data-i18n="settings_language">Lingua</p>',
+            '  <div class="bs-seg" role="group" aria-labelledby="bsLangLabel">',
+            '    <button type="button" class="bs-seg-btn" id="bussolaLangIT" lang="it" onclick="BussolaSettings.setLang(\'it\')">Italiano</button>',
+            '    <button type="button" class="bs-seg-btn" id="bussolaLangEN" lang="en" onclick="BussolaSettings.setLang(\'en\')">English</button>',
+            '  </div>',
+            '  <p class="bs-label" data-i18n="settings_reading">Lettura e preferenze</p>',
+            '  <div class="bs-group">',
+            '    <label class="bs-row" for="bussolaFontSelect">',
+            '      <span data-i18n="settings_font">Carattere</span>',
+            '      <span class="bs-select-wrap"><select id="bussolaFontSelect" class="bs-select">',
+            fonts.map(function (f) { return '<option value="' + f[0] + '">' + f[1] + '</option>'; }).join(''),
+            '      </select><i class="ri-arrow-down-s-line" aria-hidden="true"></i></span>',
+            '    </label>',
+            '    <label class="bs-row" for="bussolaLinksNewTab">',
+            '      <span data-i18n="links_new_tab">Apri i link in una nuova scheda</span>',
+            '      <input id="bussolaLinksNewTab" class="bs-switch" type="checkbox" role="switch">',
+            '    </label>',
+            '    <label class="bs-row" for="bussolaFiltersDefaultVisible">',
+            '      <span data-i18n="filters_default_visible">Mostra i filtri aperti di default</span>',
+            '      <input id="bussolaFiltersDefaultVisible" class="bs-switch" type="checkbox" role="switch">',
+            '    </label>',
             '  </div>',
             '</section>'
         ].join('');
@@ -153,6 +160,8 @@
             localStorage.setItem('bussola_filters_default_visible', String(this.checked));
             window.dispatchEvent(new CustomEvent('bussola:filters-default-changed', { detail: { visible: this.checked } }));
         });
+        // Il pannello nasce dopo la traduzione iniziale della pagina: traducilo subito.
+        if (window.BussolaI18n && window.BussolaI18n.applyDataI18n) window.BussolaI18n.applyDataI18n(localStorage.getItem('bussola_lang') || 'it');
         refreshGrid();
         refreshLang();
         refreshLinkTargetPreference();
@@ -162,10 +171,10 @@
 
     function refreshGrid() {
         const current = localStorage.getItem('bussola_theme') || 'auto';
-        document.querySelectorAll('#bussolaThemeGrid .theme-card').forEach(function (card) {
+        document.querySelectorAll('#bussolaThemeGrid .bs-theme').forEach(function (card) {
             const selected = card.dataset.theme === current;
             card.classList.toggle('active', selected);
-            card.setAttribute('aria-pressed', String(selected));
+            card.setAttribute('aria-checked', String(selected));
         });
     }
 
@@ -173,8 +182,11 @@
         const lang = localStorage.getItem('bussola_lang') || 'it';
         const it = document.getElementById('bussolaLangIT');
         const en = document.getElementById('bussolaLangEN');
-        if (it) it.classList.toggle('active', lang === 'it');
-        if (en) en.classList.toggle('active', lang === 'en');
+        [[it, 'it'], [en, 'en']].forEach(function (pair) {
+            if (!pair[0]) return;
+            pair[0].classList.toggle('active', lang === pair[1]);
+            pair[0].setAttribute('aria-pressed', String(lang === pair[1]));
+        });
     }
 
     function refreshLinkTargetPreference() {
@@ -187,6 +199,11 @@
         if (toggle) toggle.checked = localStorage.getItem('bussola_filters_default_visible') === 'true';
     }
 
+    let lastFocus = null;
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') window.BussolaSettings && window.BussolaSettings.close();
+    });
+
     window.BussolaTheme = {
         get: function () { return localStorage.getItem('bussola_theme') || 'auto'; },
         set: function (theme) { applyTheme(theme); refreshGrid(); }
@@ -194,11 +211,21 @@
     window.BussolaSettings = {
         open: function () {
             const overlay = document.getElementById('bussolaSettingsOverlay');
-            if (overlay) { refreshGrid(); refreshLang(); refreshLinkTargetPreference(); refreshFilterDefaultPreference(); applyFont(localStorage.getItem('bussola_font') || 'inter'); overlay.classList.add('active'); }
+            if (!overlay) return;
+            refreshGrid(); refreshLang(); refreshLinkTargetPreference(); refreshFilterDefaultPreference();
+            applyFont(localStorage.getItem('bussola_font') || 'inter');
+            lastFocus = document.activeElement;
+            overlay.classList.add('active');
+            document.documentElement.classList.add('bs-open');
+            const close = overlay.querySelector('.bs-close');
+            if (close) setTimeout(function () { close.focus({ preventScroll: true }); }, 50);
         },
         close: function () {
             const overlay = document.getElementById('bussolaSettingsOverlay');
-            if (overlay) overlay.classList.remove('active');
+            if (!overlay || !overlay.classList.contains('active')) return;
+            overlay.classList.remove('active');
+            document.documentElement.classList.remove('bs-open');
+            if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         },
         selectTheme: function (theme) { applyTheme(theme); refreshGrid(); },
         setLang: function (lang) {

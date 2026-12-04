@@ -31,7 +31,23 @@ export function TravelGallery({ lang }: { lang: Lang }) {
         <p>{lang === "it" ? "Ricordi, senza un ordine preciso." : "A few memories, in no particular order."}</p>
         <small>{lang === "it" ? "Tocca o trascina per sfogliare" : "Tap or drag to browse"}</small>
       </div>
-      <div className="travel-memory-mark" aria-hidden><i /><i /><i /><b /></div>
+      <svg className="travel-memory-mark" viewBox="0 0 126 112" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="tm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7d84d6"/><stop offset=".72" stopColor="#e7a2a0"/><stop offset="1" stopColor="#f6c08a"/></linearGradient>
+          <clipPath id="tm-photo"><rect x="42" y="27" width="44" height="40" rx="1"/></clipPath>
+        </defs>
+        <g className="tm-card tm-back"><rect x="35" y="21" width="56" height="68" rx="3"/><rect className="tm-shade" x="41" y="27" width="44" height="40" rx="1"/></g>
+        <g className="tm-card tm-mid"><rect x="35" y="21" width="56" height="68" rx="3"/><rect className="tm-shade" x="41" y="27" width="44" height="40" rx="1"/></g>
+        <g className="tm-card tm-front">
+          <rect x="36" y="21" width="56" height="68" rx="3"/>
+          <g clipPath="url(#tm-photo)">
+            <rect x="42" y="27" width="44" height="40" fill="url(#tm-sky)"/>
+            <circle cx="72" cy="47" r="6" fill="#ffb36b"/>
+            <path d="M40 69 L56 50 L60 53 L64 49 L80 62 L90 69 Z" fill="#2c2f45"/>
+          </g>
+          <rect className="tm-caption" x="42" y="76" width="22" height="3" rx="1.5"/>
+        </g>
+      </svg>
     </div>
     <div className="travel-photo-column"><div className="travel-photo-stack" aria-label={lang === "it" ? "Mazzo di fotografie di viaggio" : "Stack of travel photographs"}>
       {order.slice(0, positions.length).map((photoIndex, pos) => {

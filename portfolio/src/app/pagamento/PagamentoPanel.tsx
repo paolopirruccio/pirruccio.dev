@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import styles from "./page.module.css";
+import { ChevronDown, ChevronUp, Copy, CreditCard, ExternalLink } from "kubai-icons-react/line";
+import { BrandIcon } from "@/components/BrandIcon";
 
 type MoneyPiece = {
   id: number;
@@ -19,7 +21,7 @@ const methods = [
   {
     id: "paypal",
     name: "PayPal",
-    icon: "fa-brands fa-paypal",
+    icon: "paypal",
     value: "@PaoloPirruccio",
     hint: "Tag PayPal.Me",
     openUrl: "https://www.paypal.me/PaoloPirruccio",
@@ -37,7 +39,7 @@ const methods = [
   {
     id: "postepay",
     name: "PostePay",
-    icon: "fa-solid fa-credit-card",
+    icon: "card",
     value: "3334012717",
     hint: "Numero PostePay",
   },
@@ -116,10 +118,10 @@ export default function PagamentoPanel() {
                       <path d="M7 3.5h12.2c6.6 0 10.3 3.4 10.3 8.8 0 3.9-1.9 6.6-5.4 8l6.2 8.2h-8.4l-5.1-7.1h-2.8v7.1H7V3.5Zm7 6.1v6.5h4.5c2.5 0 3.8-1 3.8-3.3s-1.3-3.2-3.8-3.2H14Z" />
                     </svg>
                   ) : (
-                    <i className={`${method.icon} ${styles.methodIcon}`} aria-hidden="true" />
+                    <span className={styles.methodIcon} aria-hidden="true">{method.icon === "paypal" ? <BrandIcon name="paypal" size={22} /> : <CreditCard size={22} strokeWidth={1.75} />}</span>
                   )}
                   <span>{method.name}</span>
-                  <i className={`fa-solid ${isSelected ? "fa-chevron-up" : "fa-chevron-down"} ${styles.arrow}`} aria-hidden="true" />
+                  <span className={styles.arrow} aria-hidden="true">{isSelected ? <ChevronUp size={18} strokeWidth={1.75} /> : <ChevronDown size={18} strokeWidth={1.75} />}</span>
                 </button>
 
                 {isSelected && selected && (
@@ -133,12 +135,12 @@ export default function PagamentoPanel() {
                     <code className={styles.identifier}>{selected.value}</code>
                     <div className={styles.actions}>
                       <button className={styles.copyButton} type="button" onClick={copyValue}>
-                        <i className="fa-regular fa-copy" aria-hidden="true" />
+                        <Copy size={17} strokeWidth={1.75} aria-hidden="true" />
                         {copied ? "Copiato" : "Copia"}
                       </button>
                       {"openUrl" in selected && (
                         <a className={styles.openButton} href={selected.openUrl} target="_blank" rel="noopener noreferrer">
-                          {selected.openLabel} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                          {selected.openLabel} <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" />
                         </a>
                       )}
                     </div>

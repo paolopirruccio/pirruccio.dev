@@ -12,11 +12,12 @@ import "./liquid-glass.css";
 import "./dark-mode.css";
 import "./gallery.css";
 import "./case-study.css";
+import "./spacing.css";
 import { PageSplash } from "@/components/PageSplash";
 
 export const metadata: Metadata = {
-  title: "Paolo Pirruccio - Designer & Web Studio",
-  description: "Portfolio personale e studio indipendente di web design e sviluppo.",
+  title: "Paolo Pirruccio · UX Designer",
+  description: "Portfolio di Paolo Pirruccio, UX designer con formazione umanistica. Magistrale in Informatica Umanistica all’Università di Pisa.",
 };
 
 export const viewport: Viewport = {
@@ -24,11 +25,11 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8f8f8" },
+    { media: "(prefers-color-scheme: light)", color: "#eeede9" },
     { media: "(prefers-color-scheme: dark)", color: "#111111" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="it"><head><link rel="preload" href="/fonts/inter-latin-400-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/fonts/instrument-serif-latin-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/></head><body><PageSplash/>{children}<Script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"2ab35730e3314c2687c22fb5f629a86a"}' strategy="lazyOnload" /></body></html>;
+  return <html lang="it"><head><link rel="preload" href="/fonts/inter-latin-400-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/fonts/inter-latin-300.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body><PageSplash/>{children}{process.env.NODE_ENV === "production" && <Script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"2ab35730e3314c2687c22fb5f629a86a"}' strategy="lazyOnload" />}</body></html>;
 }
