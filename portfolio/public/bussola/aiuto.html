@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Contatti utili per didattica, pratiche e questioni studentesche.">
     <meta name="color-scheme" content="light dark">
     <title>Aiuto e contatti</title>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
@@ -12,14 +13,12 @@
     <meta property="og:description" content="Contatti utili per didattica, pratiche e questioni studentesche.">
     <meta property="og:image" content="https://pirruccio.dev/bussola/assets/og-image.jpg">
     <link rel="preload" href="vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="vendor/fonts/fonts.css">
-    <link rel="stylesheet" href="vendor/remixicon/remixicon.css">
-    <link rel="stylesheet" href="style.css?v=20261008-fab">
+    <link rel="preload" href="vendor/remixicon/remixicon-subset.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261205">
     <script src="theme.js"></script>
-    <script src="i18n.js"></script>
+    <script src="navbar.js?v=20261205" defer></script>
 </head>
 <body class="bussola-page">
-    <script src="navbar.js?v=20261008-fab"></script>
     <div class="container page-shell fade-in help-page">
         <header class="page-hero">
             <div class="page-heading">
@@ -55,7 +54,7 @@
         </main>
         <footer class="site-footer">
             <div class="site-footer-brand">
-                <img src="assets/compass.webp" alt="" class="site-footer-icon">
+                <img src="assets/compass-96.webp" alt="" width="48" height="48" class="site-footer-icon">
                 <span data-i18n="footer_brand">La Bussola di InfoUma</span>
             </div>
             <nav class="footer-legal-links" aria-label="Informazioni legali">
@@ -65,6 +64,7 @@
             <p class="disclaimer">by <a class="footer-author" href="/" title="Vai al portfolio di Paolo Pirruccio">Paolo Pirruccio<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>
         </footer>
     </div>
+    <script src="i18n.js?v=20261205"></script>
     <script>if (window.BussolaI18n) BussolaI18n.applyDataI18n(BussolaI18n.getLang());</script>
     <!-- Cloudflare Web Analytics (senza cookie): solo sul sito pubblicato, non in locale. -->
     <script>if (/(^|\.)pirruccio\.dev$/.test(location.hostname)) { var cf = document.createElement('script'); cf.defer = true; cf.src = 'https://static.cloudflareinsights.com/beacon.min.js'; cf.setAttribute('data-cf-beacon', '{"token":"2ab35730e3314c2687c22fb5f629a86a"}'); document.body.appendChild(cf); }</script>

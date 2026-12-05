@@ -24,9 +24,10 @@
 [[headers]]
   for = "/fonts/*"
   [headers.values]
-    Cache-Control = "public, max-age=2592000"
+    # I font non cambiano: se servisse aggiornarli, si cambia il nome del file.
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/assets/opt/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=604800"

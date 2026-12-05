@@ -22,7 +22,7 @@ function initNavbar() {
     header.className = 'bn-header';
     header.innerHTML = `
         <a class="bn-brand" href="./aule.html">
-            <img src="assets/compass.webp" alt="" width="30" height="30" decoding="async">
+            <img src="assets/compass-96.webp" alt="" width="30" height="30" decoding="async">
             <span>La Bussola</span>
         </a>
         <nav class="bn-nav" aria-label="${t('nav_sections', 'Sezioni')}" data-i18n-aria-label="nav_sections">
@@ -51,7 +51,8 @@ function initNavbar() {
     // Bordo della barra solo quando il contenuto le scorre sotto.
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 4);
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    // Prima lettura al frame successivo: leggere scrollY subito dopo aver inserito la barra forzava un reflow.
+    requestAnimationFrame(onScroll);
 }
 
 document.addEventListener('DOMContentLoaded', initNavbar);

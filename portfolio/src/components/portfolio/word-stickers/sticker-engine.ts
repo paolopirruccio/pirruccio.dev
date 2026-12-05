@@ -1,4 +1,4 @@
-import { STICKERS, type StickerDef } from "./stickers";
+import { STICKERS, type StickerDef, type StickerLang } from "./stickers";
 import { renderSticker } from "./sticker-render";
 
 // Tutte le costanti di easing sono "per frame a 60 Hz": vengono convertite in base al tempo
@@ -48,7 +48,7 @@ export class WordStickers {
   private ro?: ResizeObserver;
   private cleanup: (() => void)[] = [];
 
-  constructor(private host: HTMLElement) {
+  constructor(private host: HTMLElement, private lang: StickerLang = "it") {
     this.W = host.clientWidth || 1;
     this.H = host.clientHeight || 1;
     for (const def of STICKERS) this.add(def);
@@ -90,9 +90,13 @@ export class WordStickers {
     return { svg, displacement, id };
   }
 
+  private word(def: StickerDef) {
+    return this.lang === "en" ? def.en : def.word;
+  }
+
   private add(def: StickerDef) {
     const r = renderSticker({
-        word: def.word,
+        word: this.word(def),
         font: def.font,
         weight: def.weight,
         fill: def.fill,
@@ -112,7 +116,7 @@ export class WordStickers {
       willChange: "transform",
     });
     art.setAttribute("role", "img");
-    art.setAttribute("aria-label", def.word);
+    art.setAttribute("aria-label", this.word(def));
     this.host.appendChild(art);
     const it: Item = {
       def,
@@ -252,6 +256,29 @@ export class WordStickers {
     for (const it of this.items) {
       if (it.y >= 0) it.x *= sx;
       this.clampTo(it, "both");
+      this.place(it);
+    }
+  }
+
+  /** Cambia lingua ridisegnando ogni adesivo nel suo canvas: posizione e listener restano gli stessi. */
+  setLang(lang: StickerLang) {
+    if (lang === this.lang || this.disposed) return;
+    this.lang = lang;
+    for (const it of this.items) {
+      const word = this.word(it.def),
+        r = renderSticker({ word, font: it.def.font, weight: it.def.weight, fill: it.def.fill, outline: it.def.outline, fontSizePx: this.fontPx() });
+      it.art.width = r.canvas.width;
+      it.art.height = r.canvas.height;
+      it.art.getContext("2d")!.drawImage(r.canvas, 0, 0);
+      it.art.style.width = `${r.width}px`;
+      it.art.style.height = `${r.height}px`;
+      it.art.setAttribute("aria-label", word);
+      // Mantiene il centro dell'adesivo dov'era.
+      const dx = (it.w - r.width) / 2, dy = (it.h - r.height) / 2;
+      it.x += dx; it.y += dy; it.tx += dx; it.ty += dy;
+      it.w = r.width;
+      it.h = r.height;
+      if (!it.dragging) this.clampTo(it, "both");
       this.place(it);
     }
   }

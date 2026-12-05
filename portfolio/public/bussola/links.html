@@ -11,6 +11,7 @@
     <title>Servizi</title>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <meta name="description" content="La Bussola di InfoUma: aule libere, lezioni e servizi per chi studia Informatica Umanistica a Pisa.">
     <meta name="color-scheme" content="light dark">
     <link rel="manifest" href="./manifest.json">
     <meta property="og:type" content="website">
@@ -24,16 +25,13 @@
         content="La bussola per gli studenti di Informatica Umanistica dell'Università di Pisa. Link utili, aule libere, orari e faq in un unico posto.">
     <meta property="twitter:image" content="https://pirruccio.dev/bussola/assets/og-image.jpg">
     <link rel="preload" href="vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="vendor/fonts/fonts.css">
-    <link rel="stylesheet" href="vendor/remixicon/remixicon.css">
-    <link rel="stylesheet" href="style.css?v=20261008-search-rail-flat">
+    <link rel="preload" href="vendor/remixicon/remixicon-subset.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261205">
     <script src="theme.js"></script>
-    <script src="i18n.js"></script>
+    <script src="navbar.js?v=20261205" defer></script>
 </head>
 
 <body class="bussola-page">
-
-    <script src="navbar.js?v=20261008-fab"></script>
     <div class="container page-shell fade-in">
         <header class="links-header page-hero">
             <div class="page-heading links-title-row">
@@ -57,7 +55,7 @@
         </main>
         <footer class="site-footer">
             <div class="site-footer-brand">
-                <img src="assets/compass.webp" alt="" class="site-footer-icon">
+                <img src="assets/compass-96.webp" alt="" width="48" height="48" class="site-footer-icon">
                 <span data-i18n="footer_brand">La Bussola di InfoUma</span>
             </div>
             <nav class="footer-legal-links" aria-label="Informazioni legali">
@@ -67,6 +65,7 @@
             <p class="disclaimer">by <a class="footer-author" href="/" title="Vai al portfolio di Paolo Pirruccio">Paolo Pirruccio<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a></p>
         </footer>
     </div>
+    <script src="i18n.js?v=20261205"></script>
     <script src="script.js?v=20261008-map-categories"></script>
     <script>
     /* ── i18n ── */
