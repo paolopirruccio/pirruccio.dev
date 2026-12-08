@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import dynamic from "next/dynamic";
 import { BookOpen, BookOpenText, ChevronLeft, ChevronRight, FileDown, Lightbulb, Mail, Search, UserPlus } from "kubai-icons-react/line";
 import { SquircleBox, SquircleButton, SquircleLink } from "@/components/squircle/SquircleControl";
+import { cvHref } from "@/data/cv";
 
 type Lang = "it" | "en";
 
@@ -154,7 +155,7 @@ function useHeroMagnetism(ref: RefObject<HTMLElement | null>) {
 
 const contactItems = [
   { id: "email", title: { it: "Scrivimi", en: "Email Me" }, href: "mailto:pirruccio.01@gmail.com", icon: Mail },
-  { id: "cv", title: { it: "Scarica il CV", en: "Download CV" }, href: "/assets/cv-paolo-pirruccio.pdf", icon: FileDown },
+  { id: "cv", title: { it: "Scarica il CV", en: "Download CV" }, href: null, icon: FileDown },
   { id: "linkedin", title: { it: "LinkedIn", en: "LinkedIn" }, href: "https://www.linkedin.com/in/paolopirruccio/", icon: UserPlus },
   { id: "gallery", title: { it: "Casi studio", en: "Case studies" }, href: "/gallery", icon: BookOpenText },
 ] as const;
@@ -175,7 +176,7 @@ function PersonalContacts({ lang }: { lang: Lang }) {
     <div className="contact-slider">
       <SquircleButton className={`contact-arrow prev ${canBack ? "" : "hidden"}`} onClick={() => scroll(-1)} aria-label={lang==="it"?"Contatti precedenti":"Previous contacts"}><i aria-hidden="true"><ChevronLeft size={20} strokeWidth={1.75} /></i></SquircleButton>
       <div className="contact-deck" ref={deck} onScroll={update}>
-        {contactItems.map(item => {const external=item.href.startsWith("https://");return <a className={`contact-card ${item.id}`} data-kubai-trigger href={item.href} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined} key={item.id}>
+        {contactItems.map(item => {const href=item.href ?? cvHref(lang);const external=href.startsWith("https://");return <a className={`contact-card ${item.id}`} data-kubai-trigger href={href} target={external?"_blank":undefined} rel={external?"noopener noreferrer":undefined} key={item.id}>
           <SquircleBox className="contact-card-inner">
             <div className="contact-card-header"><item.icon size={24} strokeWidth={1.75} trigger="parent" /></div>
             <h2>{item.title[lang]}</h2>
